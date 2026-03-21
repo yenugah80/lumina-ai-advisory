@@ -34,7 +34,7 @@ export default function AboutPage() {
                 },
                 {
                   title: "Business-First Thinking",
-                  description: "We translate complex AI concepts into plain business language — no jargon, no fluff, just clarity."
+                  description: "We translate complex AI concepts into plain business language no jargon, no fluff, just clarity."
                 },
                 {
                   title: "Results Focused",
@@ -61,7 +61,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg text-[#a1a1aa] mb-8">
               We're practitioners, not theorists. Our team has built AI systems, led implementations,
-              and sat in the same leadership meetings you're in — which is exactly why our advice is grounded in what actually works.
+              and sat in the same leadership meetings you're in which is exactly why our advice is grounded in what actually works.
             </p>
             <p className="text-[#a78bfa]">
               Team profiles coming soon.

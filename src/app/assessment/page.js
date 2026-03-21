@@ -60,7 +60,7 @@ export default function AssessmentPage() {
             </h1>
 
             <p className="text-xl text-[#a1a1aa] max-w-xl mx-auto">
-              Our ScoreApp assessment takes 2–3 minutes and gives you a personalised AI readiness report — including your biggest opportunities and the right next step.
+              Our ScoreApp assessment takes 2–3 minutes and gives you a personalised AI readiness report including your biggest opportunities and the right next step.
             </p>
           </motion.div>
 

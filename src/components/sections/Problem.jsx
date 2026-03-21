@@ -9,7 +9,7 @@ const problems = [
   {
     icon: Wrench,
     title: "Tools Without Strategy",
-    description: "Buying AI tools without knowing what problem they solve — and wondering why nothing sticks.",
+    description: "Buying AI tools without knowing what problem they solve and wondering why nothing sticks.",
     stat: "72%",
     statLabel: "of AI projects never reach production"
   },
@@ -37,7 +37,7 @@ const problems = [
   {
     icon: BarChart2,
     title: "Unmeasurable ROI",
-    description: "No baseline, no metrics, no way to prove AI is working — so leadership kills the budget.",
+    description: "No baseline, no metrics, no way to prove AI is working so leadership kills the budget.",
     stat: "61%",
     statLabel: "of companies can't quantify AI ROI"
   }

@@ -17,7 +17,7 @@ const outcomes = [
     icon: TrendingUp,
     stat: "3–10x",
     label: "Team Productivity",
-    description: "Improved output per person — without adding headcount — through smart automation.",
+    description: "Improved output per person without adding headcount through smart automation.",
     color: "#f59e0b"
   },
   {
@@ -38,7 +38,7 @@ const outcomes = [
     icon: Settings,
     stat: "Scalable",
     label: "Internal Processes",
-    description: "AI-powered systems that grow with your business — not ones that break under pressure.",
+    description: "AI-powered systems that grow with your business not ones that break under pressure.",
     color: "#7c3aed"
   },
   {
@@ -63,7 +63,7 @@ export function Outcomes() {
             <span className="gradient-text"> Not Just Tools.</span>
           </h2>
           <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto">
-            Every engagement is measured against business results — not features built or tools deployed.
+            Every engagement is measured against business results not features built or tools deployed.
           </p>
         </ScrollReveal>
 

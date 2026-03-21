@@ -73,7 +73,7 @@ export function Hero() {
           We help companies identify, prioritize, and implement the AI systems
           that actually improve{" "}
           <span className="text-white font-medium">revenue, efficiency, and operations</span>
-          {" "}— not just add more tools to the pile.
+          {" "}not just add more tools to the pile.
         </motion.p>
 
         {/* CTA Buttons */}

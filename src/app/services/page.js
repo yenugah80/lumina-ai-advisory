@@ -63,7 +63,7 @@ const offerStack = [
     tagline: "Prove it works before you commit",
     color: "#f59e0b",
     slug: "ai-prototype",
-    description: "Before full implementation, we build a working proof-of-concept of your #1 opportunity using real data. You see measurable results — not promises. 95% of clients who see a prototype commit to full implementation.",
+    description: "Before full implementation, we build a working proof-of-concept of your #1 opportunity using real data. You see measurable results not promises. 95% of clients who see a prototype commit to full implementation.",
     includes: [
       "Working MVP of the #1 highest-impact AI solution",
       "Built on real client data",
@@ -83,7 +83,7 @@ const offerStack = [
     tagline: "Build and deploy what actually matters",
     color: "#7c3aed",
     slug: "implementation",
-    description: "Full implementation projects AND standalone automation services. Quick wins in 30 days. Strategic builds in 60–90 days. We do the heavy lifting — you run your business.",
+    description: "Full implementation projects AND standalone automation services. Quick wins in 30 days. Strategic builds in 60–90 days. We do the heavy lifting you run your business.",
     includes: [
       "AI lead qualification and speed-to-lead systems",
       "Sales pipeline and follow-up automation",
@@ -104,7 +104,7 @@ const offerStack = [
     tagline: "Ongoing strategic AI leadership",
     color: "#f59e0b",
     slug: "ai-partnership",
-    description: "We become your Fractional Chief AI Officer — continuously optimizing systems, discovering new opportunities, training your team, and keeping your business ahead of the AI curve.",
+    description: "We become your Fractional Chief AI Officer continuously optimizing systems, discovering new opportunities, training your team, and keeping your business ahead of the AI curve.",
     includes: [
       "Dedicated senior AI strategist",
       "Monthly executive strategy sessions",
@@ -159,7 +159,7 @@ export default function ServicesPage() {
                 <span className="gradient-text"> Solves a Real Problem</span>
               </h1>
               <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto">
-                From identifying where AI can help, to proving it works, to building and running it long-term —
+                From identifying where AI can help, to proving it works, to building and running it long-term
                 each step is designed to deliver measurable business results.
               </p>
             </ScrollReveal>
@@ -238,7 +238,7 @@ export default function ServicesPage() {
                 Modular Audit Options
               </h2>
               <p className="text-[#a1a1aa] max-w-2xl">
-                Not every business needs a full audit right away. Start with the area that's causing you the most pain — each module creates a natural path to the next.
+                Not every business needs a full audit right away. Start with the area that's causing you the most pain each module creates a natural path to the next.
               </p>
             </ScrollReveal>
             <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -262,7 +262,7 @@ export default function ServicesPage() {
                 Standalone Automation Services
               </h2>
               <p className="text-[#a1a1aa] max-w-2xl">
-                Already know what you need? We'll build it. Each service is outcome-driven — we sell results, not workflows.
+                Already know what you need? We'll build it. Each service is outcome-driven we sell results, not workflows.
               </p>
             </ScrollReveal>
             <StaggerContainer className="grid md:grid-cols-2 gap-4">

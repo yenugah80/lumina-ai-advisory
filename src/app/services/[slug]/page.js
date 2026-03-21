@@ -20,16 +20,16 @@ const servicesData = {
     title: "AI Opportunity Audit",
     tagline: "Find the money hidden in your business",
     color: "#a78bfa",
-    description: "Most businesses have $50K–$500K in untapped AI opportunity. They just don't know where to look. Our audit identifies exactly where AI will create real revenue, efficiency, and competitive advantage — before you spend a dollar on implementation.",
+    description: "Most businesses have $50K–$500K in untapped AI opportunity. They just don't know where to look. Our audit identifies exactly where AI will create real revenue, efficiency, and competitive advantage before you spend a dollar on implementation.",
     guarantee: "If we don't identify at least 3 revenue-generating AI opportunities in your business, you pay nothing.",
     whatWeDeliver: [
       "Stakeholder interviews across decision-makers and frontline teams",
       "Complete workflow and process mapping for every department",
-      "Theory of Constraints bottleneck analysis — find your #1 growth limiter",
+      "Theory of Constraints bottleneck analysis find your #1 growth limiter",
       "Lead generation and sales process deep-dive",
       "Marketing automation and content pipeline review",
       "Customer journey and onboarding analysis",
-      "Full tool stack audit — what's redundant, what's missing",
+      "Full tool stack audit what's redundant, what's missing",
       "Data readiness assessment for AI deployment",
       "Impact/Effort prioritization matrix (Quick Wins, Big Swings, No-Gos)",
       "AI Opportunity Report with ROI estimates and constraint analysis"
@@ -38,7 +38,7 @@ const servicesData = {
     approach: [
       {
         title: "Discovery Interviews",
-        description: "We interview both decision-makers and the people who actually do the work — because the real bottlenecks are rarely where leadership thinks they are."
+        description: "We interview both decision-makers and the people who actually do the work because the real bottlenecks are rarely where leadership thinks they are."
       },
       {
         title: "Process Mapping",
@@ -68,7 +68,7 @@ const servicesData = {
     title: "AI Strategy Roadmap",
     tagline: "A clear plan with real business outcomes",
     color: "#7c3aed",
-    description: "A strategy document that sits in a drawer is worthless. Our AI Roadmap is a board-ready, execution-focused plan that tells you exactly what to build, in what order, and why — with ROI projections tied to real business outcomes.",
+    description: "A strategy document that sits in a drawer is worthless. Our AI Roadmap is a board-ready, execution-focused plan that tells you exactly what to build, in what order, and why with ROI projections tied to real business outcomes.",
     guarantee: null,
     whatWeDeliver: [
       "Prioritized AI project list ranked by ROI, feasibility, and constraint impact",
@@ -76,7 +76,7 @@ const servicesData = {
       "Implementation timeline with milestones and decision gates",
       "Team adoption and change management plan",
       "Vendor-neutral technology architecture recommendations",
-      "Constraint resolution sequence — which bottleneck to break first, second, third",
+      "Constraint resolution sequence which bottleneck to break first, second, third",
       "Quick win identification for 2-week prototype candidates",
       "Board-ready presentation with executive summary"
     ],
@@ -107,7 +107,7 @@ const servicesData = {
     title: "AI Prototype",
     tagline: "See it work before you commit",
     color: "#f59e0b",
-    description: "The #1 reason AI projects fail isn't bad technology — it's buying before proving. Our prototype service builds a working version of your highest-impact AI opportunity using real data, so you see measurable results before committing to full implementation. 95% of clients who see a working prototype green-light the full build.",
+    description: "The #1 reason AI projects fail isn't bad technology it's buying before proving. Our prototype service builds a working version of your highest-impact AI opportunity using real data, so you see measurable results before committing to full implementation. 95% of clients who see a working prototype green-light the full build.",
     guarantee: "If the prototype doesn't demonstrate measurable improvement over your current process, you don't pay.",
     whatWeDeliver: [
       "Working minimum viable version of the #1 highest-impact AI solution",
@@ -167,7 +167,7 @@ const servicesData = {
     approach: [
       {
         title: "Quick Wins First",
-        description: "We always start with the highest-impact, lowest-risk implementation — usually deliverable within 30 days. Early wins create momentum and internal buy-in."
+        description: "We always start with the highest-impact, lowest-risk implementation usually deliverable within 30 days. Early wins create momentum and internal buy-in."
       },
       {
         title: "Build & Integrate",
@@ -175,7 +175,7 @@ const servicesData = {
       },
       {
         title: "Team Enablement",
-        description: "We train your team, document every system, and ensure real adoption — because a tool nobody uses delivers zero ROI."
+        description: "We train your team, document every system, and ensure real adoption because a tool nobody uses delivers zero ROI."
       },
       {
         title: "Measure & Optimize",
@@ -198,7 +198,7 @@ const servicesData = {
     title: "AI Partnership (Fractional C-AIO)",
     tagline: "Ongoing strategic AI leadership",
     color: "#f59e0b",
-    description: "The biggest AI wins don't happen at launch — they happen over months of optimization, expansion, and team adoption. Our Fractional Chief AI Officer service embeds a senior AI strategist in your leadership team, ensuring your AI capabilities keep growing long after the initial build.",
+    description: "The biggest AI wins don't happen at launch they happen over months of optimization, expansion, and team adoption. Our Fractional Chief AI Officer service embeds a senior AI strategist in your leadership team, ensuring your AI capabilities keep growing long after the initial build.",
     guarantee: null,
     whatWeDeliver: [
       "Dedicated senior AI strategist as your Fractional C-AIO",
@@ -211,7 +211,7 @@ const servicesData = {
       "Board and leadership briefings",
       "Quarterly business reviews with ROI analysis"
     ],
-    whoItsFor: "Organizations that have completed initial AI implementation and want ongoing strategic leadership to maximize results, expand capabilities, and stay ahead of the curve — without the cost of a full-time Chief AI Officer.",
+    whoItsFor: "Organizations that have completed initial AI implementation and want ongoing strategic leadership to maximize results, expand capabilities, and stay ahead of the curve without the cost of a full-time Chief AI Officer.",
     approach: [
       {
         title: "Strategic Cadence",
@@ -227,7 +227,7 @@ const servicesData = {
       },
       {
         title: "Team Development",
-        description: "We build internal AI capability so your team becomes more self-sufficient — reducing dependency and increasing the ROI of every AI investment."
+        description: "We build internal AI capability so your team becomes more self-sufficient reducing dependency and increasing the ROI of every AI investment."
       }
     ],
     pricing: "$3K – $15K/month",
@@ -409,7 +409,7 @@ export default function ServiceDetailPage() {
             <div className="max-w-4xl mx-auto">
               <ScrollReveal>
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Standalone Automation Services</h2>
-                <p className="text-[#a1a1aa] mb-8">Already know what you need? We'll build it — outcome-first, no fluff.</p>
+                <p className="text-[#a1a1aa] mb-8">Already know what you need? We'll build it outcome-first, no fluff.</p>
               </ScrollReveal>
               <StaggerContainer className="grid md:grid-cols-2 gap-4">
                 {service.standalone.map((s) => (

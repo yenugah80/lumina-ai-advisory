@@ -13,7 +13,7 @@ const steps = [
     title: "AI Opportunity Audit",
     subtitle: "Find the money hidden in your business",
     description:
-      "We analyze your entire business — workflows, processes, revenue streams, and constraints — to map every high-impact AI opportunity. Using Theory of Constraints, we identify the #1 bottleneck limiting your growth and target it first.",
+      "We analyze your entire business workflows, processes, revenue streams, and constraints to map every high-impact AI opportunity. Using Theory of Constraints, we identify the #1 bottleneck limiting your growth and target it first.",
     outcome: "Deliverable: AI Opportunity Report with prioritized use cases, ROI estimates, and quick wins.",
     color: "#a78bfa",
     href: "/services/ai-audit"
@@ -24,7 +24,7 @@ const steps = [
     title: "AI Strategy Roadmap",
     subtitle: "A clear plan with real business outcomes",
     description:
-      "We turn audit findings into a prioritized AI roadmap with ROI projections, implementation timelines, technology recommendations, and a constraint-resolution sequence — so you always know what to build next and why.",
+      "We turn audit findings into a prioritized AI roadmap with ROI projections, implementation timelines, technology recommendations, and a constraint-resolution sequence so you always know what to build next and why.",
     outcome: "Deliverable: Board-ready AI Transformation Roadmap with projected ROI per initiative.",
     color: "#7c3aed",
     href: "/services/ai-roadmap"
@@ -35,7 +35,7 @@ const steps = [
     title: "AI Prototype",
     subtitle: "Prove it works before you commit",
     description:
-      "Before full implementation, we build a working proof-of-concept of your #1 opportunity using real data. You see measurable results — not promises. This is how we turn skeptical executives into committed partners.",
+      "Before full implementation, we build a working proof-of-concept of your #1 opportunity using real data. You see measurable results not promises. This is how we turn skeptical executives into committed partners.",
     outcome: "Deliverable: Working prototype with measured results vs. baseline, plus Go/No-Go recommendation.",
     color: "#f59e0b",
     href: "/services/ai-prototype"
@@ -57,7 +57,7 @@ const steps = [
     title: "AI Partnership (Fractional C-AIO)",
     subtitle: "Ongoing strategic AI leadership",
     description:
-      "We become your Fractional Chief AI Officer — continuously optimizing existing systems, discovering new opportunities, training your team, and keeping your business ahead of the AI curve. This is where the real long-term value lives.",
+      "We become your Fractional Chief AI Officer continuously optimizing existing systems, discovering new opportunities, training your team, and keeping your business ahead of the AI curve. This is where the real long-term value lives.",
     outcome: "Deliverable: Monthly strategy sessions, continuous optimization, new use case discovery, and executive reporting.",
     color: "#f59e0b",
     href: "/services/ai-partnership"
@@ -85,7 +85,7 @@ export function Process() {
             <span className="gradient-text">Into Competitive Advantage</span>
           </h2>
           <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto">
-            Every engagement follows a proven process — from identifying the right opportunities to proving they work before you invest.
+            Every engagement follows a proven process from identifying the right opportunities to proving they work before you invest.
           </p>
         </ScrollReveal>
 
