@@ -8,9 +8,9 @@ import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { ArrowRight, CheckCircle2, Clock, BarChart3 } from "lucide-react";
 
 const benefits = [
-  { icon: Clock, text: "5-minute assessment" },
+  { icon: Clock, text: "2 minutes to complete" },
   { icon: BarChart3, text: "Instant AI readiness score" },
-  { icon: CheckCircle2, text: "Personalized recommendations" }
+  { icon: CheckCircle2, text: "Personalized audit recommendations" }
 ];
 
 export function AssessmentCTA() {
@@ -59,16 +59,16 @@ export function AssessmentCTA() {
 
               <ScrollReveal delay={0.1}>
                 <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                  Where Does Your Organization
+                  Is Your Business Leaving
                   <br />
-                  <span className="gradient-text">Stand with AI?</span>
+                  <span className="gradient-text">AI Revenue on the Table?</span>
                 </h2>
               </ScrollReveal>
 
               <ScrollReveal delay={0.2}>
                 <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto mb-10">
-                  Take our complimentary assessment to discover your AI maturity level,
-                  identify gaps, and get a personalized roadmap for success.
+                  Take our 2-minute AI Readiness Quiz to discover your AI maturity score,
+                  identify your biggest opportunities, and find out which Audit is right for you.
                 </p>
               </ScrollReveal>
 
@@ -94,7 +94,7 @@ export function AssessmentCTA() {
               <ScrollReveal delay={0.4}>
                 <Link href="/assessment">
                   <MagneticButton variant="gold" size="large">
-                    Start Your Free Assessment
+                    Take the Free AI Readiness Quiz
                     <ArrowRight className="inline-block ml-2 w-5 h-5" />
                   </MagneticButton>
                 </Link>
@@ -102,7 +102,7 @@ export function AssessmentCTA() {
 
               <ScrollReveal delay={0.5}>
                 <p className="mt-6 text-sm text-[#a1a1aa]">
-                  No commitment required. Get your results instantly.
+                  Free. No commitment. Results in under 2 minutes.
                 </p>
               </ScrollReveal>
             </div>

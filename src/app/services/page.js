@@ -1,83 +1,141 @@
 "use client";
 
 import { Navigation } from "@/components/sections/Navigation";
-import { Services } from "@/components/sections/Services";
 import { Footer } from "@/components/sections/Footer";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import Link from "next/link";
-import { Check, Sparkles, Target, Rocket } from "lucide-react";
+import {
+  Search, Map, FlaskConical, Zap, Handshake,
+  Check, ArrowRight, ChevronRight
+} from "lucide-react";
 
-const serviceTiers = [
+const offerStack = [
   {
-    name: "Illuminate",
-    icon: Sparkles,
-    tagline: "Clarity for Your AI Journey",
-    description: "Ideal for organizations beginning to explore AI. We assess where you stand today and help you see the opportunities ahead with clarity.",
-    features: [
-      "Comprehensive AI Readiness Assessment",
-      "Use Case Identification Workshop",
-      "Technology Landscape Overview",
-      "Executive Summary & Recommendations",
-      "30-Day Quick-Start Action Plan",
-      "Two 90-Minute Strategy Sessions"
-    ],
+    number: "01",
+    icon: Search,
+    title: "AI Opportunity Audit",
+    tagline: "Find the money hidden in your business",
     color: "#a78bfa",
-    popular: false
+    slug: "ai-audit",
+    description: "We analyze your entire business to identify and prioritize the highest-impact AI opportunities using Theory of Constraints. Full or modular options available.",
+    includes: [
+      "Stakeholder interviews across all departments",
+      "Complete workflow and process mapping",
+      "Theory of Constraints bottleneck analysis",
+      "Lead gen and sales process review",
+      "Tool stack and data readiness audit",
+      "Impact/Effort prioritization matrix",
+      "AI Opportunity Report with ROI estimates"
+    ],
+    price: "$5K – $10K (Full) / $2K – $6K (Modular)",
+    timeline: "2–4 weeks",
+    guarantee: "If we don't find at least 3 revenue-generating AI opportunities, you pay nothing."
   },
   {
-    name: "Align",
-    icon: Target,
-    tagline: "Your Strategic AI Roadmap",
-    description: "For organizations ready to build a comprehensive AI strategy. We work closely with your leadership to create a roadmap that fits your goals and culture.",
-    features: [
-      "Everything in Illuminate, plus:",
-      "Full AI Strategy Development",
-      "Vendor & Platform Evaluation",
-      "Business Case & ROI Modeling",
-      "90-Day Implementation Roadmap",
-      "Monthly Strategy & Check-in Sessions",
-      "Stakeholder Alignment Workshops",
-      "Governance Framework Guidance"
-    ],
+    number: "02",
+    icon: Map,
+    title: "AI Strategy Roadmap",
+    tagline: "A clear plan with real business outcomes",
     color: "#7c3aed",
-    popular: true
+    slug: "ai-roadmap",
+    description: "We turn audit findings into a prioritized AI roadmap with ROI projections, timelines, and a constraint-resolution sequence so you always know what to build next.",
+    includes: [
+      "Prioritized AI project list ranked by ROI",
+      "ROI forecast and business case per initiative",
+      "Implementation timeline with milestones",
+      "Team adoption and change management plan",
+      "Vendor-neutral technology recommendations",
+      "Constraint resolution sequence",
+      "Quick win identification for 2-week prototypes"
+    ],
+    price: "$5K – $20K (often bundled with Audit)",
+    timeline: "2–4 weeks after Audit",
+    guarantee: null
   },
   {
-    name: "Guide",
-    icon: Rocket,
-    tagline: "Your Trusted AI Partner",
-    description: "For organizations executing significant AI initiatives. We serve as an extension of your team, providing hands-on support through every phase.",
-    features: [
-      "Everything in Align, plus:",
-      "Ongoing Advisory & Support",
-      "Vendor Selection & Contract Negotiation",
-      "Implementation Project Oversight",
-      "Change Management & Training Support",
-      "Board & Executive Reporting",
-      "Quarterly Business Reviews",
-      "Priority Access to Senior Advisors"
-    ],
+    number: "02.5",
+    icon: FlaskConical,
+    title: "AI Prototype",
+    tagline: "Prove it works before you commit",
     color: "#f59e0b",
-    popular: false
+    slug: "ai-prototype",
+    description: "Before full implementation, we build a working proof-of-concept of your #1 opportunity using real data. You see measurable results — not promises. 95% of clients who see a prototype commit to full implementation.",
+    includes: [
+      "Working MVP of the #1 highest-impact AI solution",
+      "Built on real client data",
+      "Functional demo environment",
+      "Measured results vs. ROI projections",
+      "Executive presentation of findings",
+      "Go / No-Go recommendation with full transparency"
+    ],
+    price: "$3K – $10K per prototype",
+    timeline: "1–2 weeks",
+    guarantee: "If the prototype doesn't demonstrate measurable improvement, you don't pay."
+  },
+  {
+    number: "03",
+    icon: Zap,
+    title: "Implementation & Automation",
+    tagline: "Build and deploy what actually matters",
+    color: "#7c3aed",
+    slug: "implementation",
+    description: "Full implementation projects AND standalone automation services. Quick wins in 30 days. Strategic builds in 60–90 days. We do the heavy lifting — you run your business.",
+    includes: [
+      "AI lead qualification and speed-to-lead systems",
+      "Sales pipeline and follow-up automation",
+      "AI content generation pipelines",
+      "Customer onboarding automation",
+      "Internal knowledge bases and AI assistants",
+      "CRM workflow optimization",
+      "Automated reporting and analytics dashboards"
+    ],
+    price: "$3K – $80K+ (project-dependent)",
+    timeline: "Quick wins: 30 days. Strategic: 60–90 days.",
+    guarantee: null
+  },
+  {
+    number: "04",
+    icon: Handshake,
+    title: "AI Partnership (Fractional C-AIO)",
+    tagline: "Ongoing strategic AI leadership",
+    color: "#f59e0b",
+    slug: "ai-partnership",
+    description: "We become your Fractional Chief AI Officer — continuously optimizing systems, discovering new opportunities, training your team, and keeping your business ahead of the AI curve.",
+    includes: [
+      "Dedicated senior AI strategist",
+      "Monthly executive strategy sessions",
+      "Continuous optimization of AI systems",
+      "New AI use case discovery",
+      "Team training and AI literacy",
+      "Vendor evaluation support",
+      "Board and leadership briefings"
+    ],
+    price: "$3K – $15K/month",
+    timeline: "Ongoing monthly engagement",
+    guarantee: null
   }
 ];
 
-const comparisonFeatures = [
-  { feature: "AI Readiness Assessment", illuminate: true, align: true, guide: true },
-  { feature: "Use Case & Opportunity Analysis", illuminate: true, align: true, guide: true },
-  { feature: "Strategy Sessions", illuminate: "2 Sessions", align: "Monthly", guide: "Ongoing" },
-  { feature: "Implementation Roadmap", illuminate: "30-Day", align: "90-Day", guide: "Full Lifecycle" },
-  { feature: "Vendor & Platform Evaluation", illuminate: "Overview", align: "Full Analysis", guide: "Full Analysis" },
-  { feature: "Business Case & ROI Modeling", illuminate: false, align: true, guide: true },
-  { feature: "Vendor Contract Negotiation", illuminate: false, align: false, guide: true },
-  { feature: "Implementation Oversight", illuminate: false, align: false, guide: true },
-  { feature: "Governance Framework", illuminate: false, align: "Guidance", guide: "Full Support" },
-  { feature: "Change Management Support", illuminate: false, align: false, guide: true },
-  { feature: "Board & Executive Reporting", illuminate: false, align: false, guide: true },
-  { feature: "Dedicated Senior Advisor", illuminate: false, align: true, guide: "Priority Access" }
+const automationServices = [
+  { name: "Speed-to-Lead System", impact: "Capture 5–20+ leads/month currently lost to slow response", price: "$3K–$8K" },
+  { name: "AI Sales Follow-Up Engine", impact: "2–5x increase in follow-up consistency and close rates", price: "$2K–$6K" },
+  { name: "AI Content Production System", impact: "10x content output with 90% less manual effort", price: "$2K–$5K + $1.5K/mo" },
+  { name: "Client Onboarding Automation", impact: "80% reduction in manual onboarding time", price: "$3K–$7K" },
+  { name: "AI Knowledge Base / Internal Assistant", impact: "50–75% reduction in internal process questions", price: "$3K–$8K" },
+  { name: "CRM + Pipeline Automation", impact: "Eliminate 5–10 hrs/week of manual CRM management per rep", price: "$2K–$6K" },
+  { name: "Automated Reporting & Analytics", impact: "Save 10–20 hrs/month on manual reporting", price: "$3K–$7K" },
+  { name: "Appointment & Calendar Automation", impact: "Eliminate scheduling friction; reduce no-shows 30–50%", price: "$1.5K–$4K" }
+];
+
+const modularAudits = [
+  { name: "Revenue Operations Audit", focus: "Lead gen, sales pipeline, conversion funnels", price: "$3K–$6K" },
+  { name: "Operational Efficiency Audit", focus: "Workflows, SOPs, team productivity, bottleneck analysis", price: "$3K–$6K" },
+  { name: "Marketing & Content Audit", focus: "Content production, distribution, email marketing", price: "$2K–$4K" },
+  { name: "Customer Experience Audit", focus: "Onboarding, support, retention, NPS drivers", price: "$2K–$5K" },
+  { name: "Technology Stack Audit", focus: "Current tools, integrations, data flow, AI-readiness", price: "$2K–$4K" }
 ];
 
 export default function ServicesPage() {
@@ -85,249 +143,187 @@ export default function ServicesPage() {
     <>
       <Navigation />
       <main className="pt-24">
-        <Services />
 
-        {/* Service Tiers */}
-        <section className="py-24 px-6 relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-20">
-            <div
-              className="w-full h-full rounded-full blur-3xl"
-              style={{
-                background: "radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, transparent 70%)"
-              }}
-            />
-          </div>
-
-          <div className="relative z-10 max-w-7xl mx-auto">
-            <ScrollReveal className="text-center mb-16">
+        {/* Header */}
+        <section className="py-20 px-6 relative overflow-hidden">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-175 h-100 opacity-20 blur-3xl"
+            style={{ background: "radial-gradient(ellipse, rgba(124,58,237,0.4) 0%, transparent 70%)" }} />
+          <div className="relative z-10 max-w-4xl mx-auto text-center">
+            <ScrollReveal>
               <span className="inline-block px-4 py-2 rounded-full bg-[#7c3aed]/10 text-[#a78bfa] text-sm font-medium mb-4">
-                Engagement Options
+                The Offer Stack
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                Flexible Partnerships
-                <span className="gradient-text"> That Scale With You</span>
-              </h2>
-              <p className="text-xl text-[#a1a1aa] max-w-3xl mx-auto">
-                Whether you need a focused assessment, a comprehensive strategy, or ongoing hands-on support,
-                we have an engagement model designed for your stage of AI maturity.
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+                Every Service We Offer
+                <span className="gradient-text"> Solves a Real Problem</span>
+              </h1>
+              <p className="text-xl text-[#a1a1aa] max-w-2xl mx-auto">
+                From identifying where AI can help, to proving it works, to building and running it long-term —
+                each step is designed to deliver measurable business results.
               </p>
             </ScrollReveal>
+          </div>
+        </section>
 
-            <StaggerContainer className="grid md:grid-cols-3 gap-8">
-              {serviceTiers.map((tier) => (
-                <StaggerItem key={tier.name}>
-                  <SpotlightCard
-                    className={`h-full relative ${tier.popular ? 'border-[#7c3aed] ring-2 ring-[#7c3aed]/20' : ''}`}
-                    spotlightColor={`${tier.color}20`}
-                  >
-                    {tier.popular && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                        <span className="px-4 py-1 rounded-full bg-[#7c3aed] text-white text-sm font-medium">
-                          Most Chosen
+        {/* Offer Stack */}
+        <section className="py-16 px-6">
+          <div className="max-w-5xl mx-auto space-y-8">
+            {offerStack.map((offer) => (
+              <ScrollReveal key={offer.number}>
+                <SpotlightCard
+                  className="relative"
+                  spotlightColor={`${offer.color}15`}
+                >
+                  <div className="flex flex-col md:flex-row gap-8">
+                    {/* Left */}
+                    <div className="flex-1">
+                      <div className="flex items-start gap-4 mb-4">
+                        <span className="text-4xl font-bold shrink-0" style={{ color: offer.color }}>
+                          {offer.number}
                         </span>
+                        <div>
+                          <div className="flex items-center gap-3 mb-1">
+                            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
+                              style={{ backgroundColor: `${offer.color}20` }}>
+                              <offer.icon className="w-4 h-4" style={{ color: offer.color }} />
+                            </div>
+                            <h2 className="text-2xl font-bold text-white">{offer.title}</h2>
+                          </div>
+                          <p className="font-medium text-sm" style={{ color: offer.color }}>{offer.tagline}</p>
+                        </div>
                       </div>
-                    )}
 
-                    <div className="pt-4">
-                      <div
-                        className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                        style={{ backgroundColor: `${tier.color}20` }}
-                      >
-                        <tier.icon className="w-7 h-7" style={{ color: tier.color }} />
+                      <p className="text-[#a1a1aa] leading-relaxed mb-6">{offer.description}</p>
+
+                      <div className="flex flex-wrap gap-4 text-sm mb-4">
+                        <div className="flex items-center gap-2 text-[#a1a1aa]">
+                          <span className="text-white font-semibold">Price:</span> {offer.price}
+                        </div>
+                        <div className="flex items-center gap-2 text-[#a1a1aa]">
+                          <span className="text-white font-semibold">Timeline:</span> {offer.timeline}
+                        </div>
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white mb-2">{tier.name}</h3>
-                      <p className="text-[#a78bfa] font-medium mb-4">{tier.tagline}</p>
-                      <p className="text-[#a1a1aa] mb-6">{tier.description}</p>
-
-                      <div className="border-t border-white/10 pt-6 mb-6">
-                        <ul className="space-y-3">
-                          {tier.features.map((feature) => (
-                            <li key={feature} className="flex items-start gap-3">
-                              <Check className="w-5 h-5 text-[#7c3aed] mt-0.5 flex-shrink-0" />
-                              <span className="text-[#e4e4e7]">{feature}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      {offer.guarantee && (
+                        <div className="p-3 rounded-xl border border-green-500/20 bg-green-500/5 text-sm text-green-400 mb-4">
+                          ✓ Guarantee: {offer.guarantee}
+                        </div>
+                      )}
 
                       <Link href="/contact">
                         <MagneticButton
-                          className={`w-full py-3 rounded-xl font-semibold transition-all ${
-                            tier.popular
-                              ? 'bg-[#7c3aed] text-white hover:bg-[#6d28d9]'
-                              : 'bg-white/5 text-white border border-white/10 hover:bg-white/10'
-                          }`}
+                          className="px-6 py-3 rounded-xl font-semibold transition-all bg-white/5 text-white border border-white/10 hover:bg-white/10"
                         >
-                          Let's Talk
+                          Talk to Us About This <ArrowRight className="inline-block ml-2 w-4 h-4" />
                         </MagneticButton>
                       </Link>
                     </div>
-                  </SpotlightCard>
+
+                    {/* Right: includes */}
+                    <div className="md:w-72 shrink-0">
+                      <p className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider mb-3">What's Included</p>
+                      <ul className="space-y-2">
+                        {offer.includes.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: offer.color }} />
+                            <span className="text-[#e4e4e7] text-sm">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Modular Audits */}
+        <section className="py-16 px-6 bg-[#0a0a1a]/60">
+          <div className="max-w-5xl mx-auto">
+            <ScrollReveal className="mb-10">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+                Modular Audit Options
+              </h2>
+              <p className="text-[#a1a1aa] max-w-2xl">
+                Not every business needs a full audit right away. Start with the area that's causing you the most pain — each module creates a natural path to the next.
+              </p>
+            </ScrollReveal>
+            <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {modularAudits.map((audit) => (
+                <StaggerItem key={audit.name}>
+                  <div className="p-5 rounded-2xl bg-[#030014] border border-white/10 hover:border-[#a78bfa]/40 transition-all h-full">
+                    <h3 className="font-semibold text-white mb-2">{audit.name}</h3>
+                    <p className="text-[#a1a1aa] text-sm mb-3">{audit.focus}</p>
+                    <span className="text-[#a78bfa] font-semibold text-sm">{audit.price}</span>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+            <ScrollReveal className="mt-6">
+              <p className="text-sm text-[#71717a]">Any 2 modules: 15% off · Any 3+: 20% off</p>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* Standalone Automation Services */}
+        <section className="py-16 px-6">
+          <div className="max-w-5xl mx-auto">
+            <ScrollReveal className="mb-10">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+                Standalone Automation Services
+              </h2>
+              <p className="text-[#a1a1aa] max-w-2xl">
+                Already know what you need? We'll build it. Each service is outcome-driven — we sell results, not workflows.
+              </p>
+            </ScrollReveal>
+            <StaggerContainer className="grid md:grid-cols-2 gap-4">
+              {automationServices.map((service) => (
+                <StaggerItem key={service.name}>
+                  <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#030014] border border-white/10 hover:border-[#7c3aed]/40 transition-all">
+                    <ChevronRight className="w-5 h-5 text-[#7c3aed] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="font-semibold text-white mb-1">{service.name}</h3>
+                      <p className="text-[#a1a1aa] text-sm mb-2">{service.impact}</p>
+                      <span className="text-[#a78bfa] font-semibold text-sm">{service.price}</span>
+                    </div>
+                  </div>
                 </StaggerItem>
               ))}
             </StaggerContainer>
           </div>
         </section>
 
-        {/* Comparison Table */}
-        <section className="py-20 px-6">
-          <div className="max-w-5xl mx-auto">
-            <ScrollReveal className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                What's Included
-              </h2>
-              <p className="text-[#a1a1aa]">
-                A closer look at what each engagement offers.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal>
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-white/10">
-                      <th className="text-left py-4 px-4 text-[#a1a1aa] font-medium">Feature</th>
-                      <th className="text-center py-4 px-4 text-[#a78bfa] font-semibold">Illuminate</th>
-                      <th className="text-center py-4 px-4 text-[#7c3aed] font-semibold">Align</th>
-                      <th className="text-center py-4 px-4 text-[#f59e0b] font-semibold">Guide</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparisonFeatures.map((row, index) => (
-                      <tr key={row.feature} className="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td className="py-4 px-4 text-white">{row.feature}</td>
-                        <td className="py-4 px-4 text-center">
-                          {typeof row.illuminate === 'boolean' ? (
-                            row.illuminate ? (
-                              <Check className="w-5 h-5 text-[#7c3aed] mx-auto" />
-                            ) : (
-                              <span className="text-[#71717a]">-</span>
-                            )
-                          ) : (
-                            <span className="text-[#a78bfa]">{row.illuminate}</span>
-                          )}
-                        </td>
-                        <td className="py-4 px-4 text-center">
-                          {typeof row.align === 'boolean' ? (
-                            row.align ? (
-                              <Check className="w-5 h-5 text-[#7c3aed] mx-auto" />
-                            ) : (
-                              <span className="text-[#71717a]">-</span>
-                            )
-                          ) : (
-                            <span className="text-[#a78bfa]">{row.align}</span>
-                          )}
-                        </td>
-                        <td className="py-4 px-4 text-center">
-                          {typeof row.guide === 'boolean' ? (
-                            row.guide ? (
-                              <Check className="w-5 h-5 text-[#7c3aed] mx-auto" />
-                            ) : (
-                              <span className="text-[#71717a]">-</span>
-                            )
-                          ) : (
-                            <span className="text-[#f59e0b]">{row.guide}</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* How We Work */}
-        <section className="py-20 px-6 bg-[#0a0a1a]/50">
-          <div className="max-w-4xl mx-auto">
-            <ScrollReveal className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Our Approach
-              </h2>
-              <p className="text-lg text-[#a1a1aa]">
-                A collaborative process designed to support you at every stage of your AI journey.
-              </p>
-            </ScrollReveal>
-
-            <div className="space-y-8">
-              {[
-                {
-                  step: "01",
-                  title: "Discovery",
-                  description: "We begin by listening and learning about your business objectives, current capabilities, and where you'd like to go with AI."
-                },
-                {
-                  step: "02",
-                  title: "Strategy",
-                  description: "Together, we develop a tailored AI roadmap that reflects your goals and sets you up for meaningful, measurable outcomes."
-                },
-                {
-                  step: "03",
-                  title: "Execution",
-                  description: "We support you through vendor selection, implementation planning, and change management to help ensure a smooth adoption."
-                },
-                {
-                  step: "04",
-                  title: "Optimization",
-                  description: "As you grow, we help you measure results, refine processes, and thoughtfully scale AI capabilities across your organization."
-                }
-              ].map((item) => (
-                <ScrollReveal key={item.step}>
-                  <div className="flex gap-6 p-6 rounded-2xl bg-[#0a0a1a] border border-white/10 hover:border-[#7c3aed]/50 transition-colors">
-                    <span className="text-4xl font-bold gradient-text">{item.step}</span>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                      <p className="text-[#a1a1aa]">{item.description}</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
+        {/* CTA */}
         <section className="py-24 px-6 relative overflow-hidden">
-          <div className="absolute inset-0">
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] opacity-30"
-              style={{
-                background: "radial-gradient(ellipse, rgba(124, 58, 237, 0.3) 0%, rgba(245, 158, 11, 0.1) 50%, transparent 70%)"
-              }}
-            />
-          </div>
-
-          <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <div className="absolute inset-0 opacity-30"
+            style={{ background: "radial-gradient(ellipse at center, rgba(124,58,237,0.2) 0%, transparent 70%)" }} />
+          <div className="relative z-10 max-w-3xl mx-auto text-center">
             <ScrollReveal>
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                Let's Explore
-                <span className="gradient-text"> What's Possible</span>
+                Start With Strategy.
+                <span className="gradient-text"> Not Guesswork.</span>
               </h2>
-              <p className="text-xl text-[#a1a1aa] mb-10 max-w-2xl mx-auto">
-                We'd love to learn about your organization and discuss how we might help. No pressure, just a conversation.
+              <p className="text-xl text-[#a1a1aa] mb-10">
+                Before implementing AI, you need clarity on where it will create the most impact in your specific business.
               </p>
-
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact">
                   <MagneticButton className="px-8 py-4 rounded-xl bg-[#7c3aed] text-white font-semibold hover:bg-[#6d28d9] transition-colors">
-                    Start a Conversation
+                    Get Your AI Opportunity Audit
+                    <ArrowRight className="inline-block ml-2 w-5 h-5" />
                   </MagneticButton>
                 </Link>
                 <Link href="/assessment">
                   <MagneticButton className="px-8 py-4 rounded-xl bg-white/5 text-white font-semibold border border-white/10 hover:bg-white/10 transition-colors">
-                    Try Our Free Assessment
+                    Take the Free AI Readiness Quiz
                   </MagneticButton>
                 </Link>
               </div>
-
-              <p className="mt-8 text-[#71717a]">
-                We're happy to discuss custom arrangements that fit your needs.
-              </p>
             </ScrollReveal>
           </div>
         </section>
+
       </main>
       <Footer />
     </>

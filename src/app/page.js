@@ -1,9 +1,11 @@
 import { Navigation } from "@/components/sections/Navigation";
 import { Hero } from "@/components/sections/Hero";
-import { ValueProposition } from "@/components/sections/ValueProposition";
-import { AssessmentCTA } from "@/components/sections/AssessmentCTA";
+import { Problem } from "@/components/sections/Problem";
+import { Process } from "@/components/sections/Process";
+import { Outcomes } from "@/components/sections/Outcomes";
+import { IdealClients } from "@/components/sections/IdealClients";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { AboutPreview } from "@/components/sections/AboutPreview";
+import { AssessmentCTA } from "@/components/sections/AssessmentCTA";
 import { FAQ } from "@/components/sections/FAQ";
 import { Footer } from "@/components/sections/Footer";
 
@@ -13,10 +15,12 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
-        <ValueProposition />
+        <Problem />
+        <Process />
+        <Outcomes />
+        <IdealClients />
         <Testimonials />
         <AssessmentCTA />
-        <AboutPreview />
         <FAQ />
       </main>
       <Footer />

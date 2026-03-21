@@ -93,7 +93,7 @@ export function Navigation() {
                 size="small"
                 onClick={handleGetStarted}
               >
-                Get Started
+                Get Your AI Audit
               </MagneticButton>
             </div>
 
@@ -169,7 +169,7 @@ export function Navigation() {
                       router.push("/assessment");
                     }}
                   >
-                    Get Started
+                    Get Your AI Audit
                   </MagneticButton>
                 </motion.div>
               </div>
