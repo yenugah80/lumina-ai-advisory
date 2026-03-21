@@ -1,5 +1,6 @@
 "use client";
 
+import { SCOREAPP_URL } from "@/lib/config";
 import { Navigation } from "@/components/sections/Navigation";
 import { Footer } from "@/components/sections/Footer";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
@@ -120,22 +121,22 @@ const offerStack = [
 ];
 
 const automationServices = [
-  { name: "Speed-to-Lead System", impact: "Capture 5–20+ leads/month currently lost to slow response", price: "$3K–$8K" },
-  { name: "AI Sales Follow-Up Engine", impact: "2–5x increase in follow-up consistency and close rates", price: "$2K–$6K" },
-  { name: "AI Content Production System", impact: "10x content output with 90% less manual effort", price: "$2K–$5K + $1.5K/mo" },
-  { name: "Client Onboarding Automation", impact: "80% reduction in manual onboarding time", price: "$3K–$7K" },
-  { name: "AI Knowledge Base / Internal Assistant", impact: "50–75% reduction in internal process questions", price: "$3K–$8K" },
-  { name: "CRM + Pipeline Automation", impact: "Eliminate 5–10 hrs/week of manual CRM management per rep", price: "$2K–$6K" },
-  { name: "Automated Reporting & Analytics", impact: "Save 10–20 hrs/month on manual reporting", price: "$3K–$7K" },
-  { name: "Appointment & Calendar Automation", impact: "Eliminate scheduling friction; reduce no-shows 30–50%", price: "$1.5K–$4K" }
+  { name: "Speed-to-Lead System", impact: "Capture 5–20+ leads/month currently lost to slow response" },
+  { name: "AI Sales Follow-Up Engine", impact: "2–5x increase in follow-up consistency and close rates" },
+  { name: "AI Content Production System", impact: "10x content output with 90% less manual effort" },
+  { name: "Client Onboarding Automation", impact: "80% reduction in manual onboarding time" },
+  { name: "AI Knowledge Base / Internal Assistant", impact: "50–75% reduction in internal process questions" },
+  { name: "CRM + Pipeline Automation", impact: "Eliminate 5–10 hrs/week of manual CRM management per rep" },
+  { name: "Automated Reporting & Analytics", impact: "Save 10–20 hrs/month on manual reporting" },
+  { name: "Appointment & Calendar Automation", impact: "Eliminate scheduling friction; reduce no-shows 30–50%" }
 ];
 
 const modularAudits = [
-  { name: "Revenue Operations Audit", focus: "Lead gen, sales pipeline, conversion funnels", price: "$3K–$6K" },
-  { name: "Operational Efficiency Audit", focus: "Workflows, SOPs, team productivity, bottleneck analysis", price: "$3K–$6K" },
-  { name: "Marketing & Content Audit", focus: "Content production, distribution, email marketing", price: "$2K–$4K" },
-  { name: "Customer Experience Audit", focus: "Onboarding, support, retention, NPS drivers", price: "$2K–$5K" },
-  { name: "Technology Stack Audit", focus: "Current tools, integrations, data flow, AI-readiness", price: "$2K–$4K" }
+  { name: "Revenue Operations Audit", focus: "Lead gen, sales pipeline, conversion funnels" },
+  { name: "Operational Efficiency Audit", focus: "Workflows, SOPs, team productivity, bottleneck analysis" },
+  { name: "Marketing & Content Audit", focus: "Content production, distribution, email marketing" },
+  { name: "Customer Experience Audit", focus: "Onboarding, support, retention, NPS drivers" },
+  { name: "Technology Stack Audit", focus: "Current tools, integrations, data flow, AI-readiness" }
 ];
 
 export default function ServicesPage() {
@@ -195,15 +196,6 @@ export default function ServicesPage() {
 
                       <p className="text-[#a1a1aa] leading-relaxed mb-6">{offer.description}</p>
 
-                      <div className="flex flex-wrap gap-4 text-sm mb-4">
-                        <div className="flex items-center gap-2 text-[#a1a1aa]">
-                          <span className="text-white font-semibold">Price:</span> {offer.price}
-                        </div>
-                        <div className="flex items-center gap-2 text-[#a1a1aa]">
-                          <span className="text-white font-semibold">Timeline:</span> {offer.timeline}
-                        </div>
-                      </div>
-
                       {offer.guarantee && (
                         <div className="p-3 rounded-xl border border-green-500/20 bg-green-500/5 text-sm text-green-400 mb-4">
                           ✓ Guarantee: {offer.guarantee}
@@ -254,15 +246,11 @@ export default function ServicesPage() {
                 <StaggerItem key={audit.name}>
                   <div className="p-5 rounded-2xl bg-[#030014] border border-white/10 hover:border-[#a78bfa]/40 transition-all h-full">
                     <h3 className="font-semibold text-white mb-2">{audit.name}</h3>
-                    <p className="text-[#a1a1aa] text-sm mb-3">{audit.focus}</p>
-                    <span className="text-[#a78bfa] font-semibold text-sm">{audit.price}</span>
+                    <p className="text-[#a1a1aa] text-sm">{audit.focus}</p>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerContainer>
-            <ScrollReveal className="mt-6">
-              <p className="text-sm text-[#71717a]">Any 2 modules: 15% off · Any 3+: 20% off</p>
-            </ScrollReveal>
           </div>
         </section>
 
@@ -284,8 +272,7 @@ export default function ServicesPage() {
                     <ChevronRight className="w-5 h-5 text-[#7c3aed] shrink-0 mt-0.5" />
                     <div>
                       <h3 className="font-semibold text-white mb-1">{service.name}</h3>
-                      <p className="text-[#a1a1aa] text-sm mb-2">{service.impact}</p>
-                      <span className="text-[#a78bfa] font-semibold text-sm">{service.price}</span>
+                      <p className="text-[#a1a1aa] text-sm">{service.impact}</p>
                     </div>
                   </div>
                 </StaggerItem>
@@ -314,11 +301,11 @@ export default function ServicesPage() {
                     <ArrowRight className="inline-block ml-2 w-5 h-5" />
                   </MagneticButton>
                 </Link>
-                <Link href="/assessment">
+                <a href={SCOREAPP_URL} target="_blank" rel="noopener noreferrer">
                   <MagneticButton className="px-8 py-4 rounded-xl bg-white/5 text-white font-semibold border border-white/10 hover:bg-white/10 transition-colors">
                     Take the Free AI Readiness Quiz
                   </MagneticButton>
-                </Link>
+                </a>
               </div>
             </ScrollReveal>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { SCOREAPP_URL } from "@/lib/config";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Megaphone, GraduationCap, Users, Briefcase, Building2, LineChart, ArrowRight } from "lucide-react";
@@ -91,12 +91,12 @@ export function IdealClients() {
 
         <ScrollReveal className="text-center">
           <p className="text-[#a1a1aa] mb-6">Not sure if you're a good fit?</p>
-          <Link href="/assessment">
+          <a href={SCOREAPP_URL} target="_blank" rel="noopener noreferrer">
             <MagneticButton variant="primary" size="large">
               Take the 2-Min AI Readiness Quiz
               <ArrowRight className="inline-block ml-2 w-5 h-5" />
             </MagneticButton>
-          </Link>
+          </a>
         </ScrollReveal>
       </div>
     </section>

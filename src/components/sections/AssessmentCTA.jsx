@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-import { ArrowRight, CheckCircle2, Clock, BarChart3 } from "lucide-react";
+import { SCOREAPP_URL } from "@/lib/config";
+import { ArrowRight, CheckCircle2, Clock, BarChart3, ExternalLink } from "lucide-react";
 
 const benefits = [
   { icon: Clock, text: "2 minutes to complete" },
@@ -92,12 +92,12 @@ export function AssessmentCTA() {
 
               {/* CTA */}
               <ScrollReveal delay={0.4}>
-                <Link href="/assessment">
+                <a href={SCOREAPP_URL} target="_blank" rel="noopener noreferrer">
                   <MagneticButton variant="gold" size="large">
                     Take the Free AI Readiness Quiz
-                    <ArrowRight className="inline-block ml-2 w-5 h-5" />
+                    <ExternalLink className="inline-block ml-2 w-5 h-5" />
                   </MagneticButton>
-                </Link>
+                </a>
               </ScrollReveal>
 
               <ScrollReveal delay={0.5}>

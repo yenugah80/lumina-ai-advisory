@@ -10,8 +10,9 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import {
   Search, Map, FlaskConical, Zap, Handshake,
-  ArrowLeft, ArrowRight, Check
+  ArrowLeft, ArrowRight, Check, ExternalLink
 } from "lucide-react";
+import { SCOREAPP_URL } from "@/lib/config";
 
 const servicesData = {
   "ai-audit": {
@@ -425,30 +426,26 @@ export default function ServiceDetailPage() {
           </section>
         )}
 
-        {/* Pricing */}
+        {/* CTA */}
         <section className="py-16 px-6 bg-[#0a0a1a]/60">
           <div className="max-w-4xl mx-auto">
             <ScrollReveal>
               <SpotlightCard spotlightColor={`${service.color}15`}>
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                  <div className="flex-1">
-                    <h2 className="text-2xl font-bold text-white mb-2">Investment</h2>
-                    <p className="text-3xl font-bold mb-1" style={{ color: service.color }}>{service.pricing}</p>
-                    <p className="text-[#a1a1aa]">Timeline: {service.timeline}</p>
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    <Link href="/contact">
-                      <MagneticButton className="px-6 py-3 rounded-xl bg-[#7c3aed] text-white font-semibold hover:bg-[#6d28d9] transition-colors whitespace-nowrap">
-                        Get Your AI Opportunity Audit
-                        <ArrowRight className="inline-block ml-2 w-4 h-4" />
-                      </MagneticButton>
-                    </Link>
-                    <Link href="/assessment">
-                      <MagneticButton className="px-6 py-3 rounded-xl bg-white/5 text-white font-semibold border border-white/10 hover:bg-white/10 transition-colors whitespace-nowrap">
-                        Take Free AI Readiness Quiz
-                      </MagneticButton>
-                    </Link>
-                  </div>
+                <h2 className="text-2xl font-bold text-white mb-2">Ready to Get Started?</h2>
+                <p className="text-[#a1a1aa] mb-6">Talk to us about this service or take our free AI Readiness Assessment to find out where to begin.</p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link href="/contact">
+                    <MagneticButton className="px-6 py-3 rounded-xl bg-[#7c3aed] text-white font-semibold hover:bg-[#6d28d9] transition-colors whitespace-nowrap">
+                      Talk to Us
+                      <ArrowRight className="inline-block ml-2 w-4 h-4" />
+                    </MagneticButton>
+                  </Link>
+                  <a href={SCOREAPP_URL} target="_blank" rel="noopener noreferrer">
+                    <MagneticButton className="px-6 py-3 rounded-xl bg-white/5 text-white font-semibold border border-white/10 hover:bg-white/10 transition-colors whitespace-nowrap">
+                      Take Free AI Readiness Quiz
+                      <ExternalLink className="inline-block ml-2 w-4 h-4" />
+                    </MagneticButton>
+                  </a>
                 </div>
               </SpotlightCard>
             </ScrollReveal>

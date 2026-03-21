@@ -33,8 +33,8 @@ export default function AboutPage() {
                   description: "We have no partnerships or kickbacks with AI vendors. Our recommendations serve your interests alone."
                 },
                 {
-                  title: "Executive Caliber",
-                  description: "Board-level strategic counsel that translates complex AI concepts into business language."
+                  title: "Business-First Thinking",
+                  description: "We translate complex AI concepts into plain business language — no jargon, no fluff, just clarity."
                 },
                 {
                   title: "Results Focused",
@@ -57,11 +57,11 @@ export default function AboutPage() {
         <section className="py-20 px-6 bg-[#0a0a1a]/50">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-              Led by Industry Veterans
+              People Who've Actually Done the Work
             </h2>
             <p className="text-lg text-[#a1a1aa] mb-8">
-              Our team combines decades of enterprise technology experience with deep AI expertise.
-              We have advised Fortune 500 companies, fast-growing startups, and everything in between.
+              We're practitioners, not theorists. Our team has built AI systems, led implementations,
+              and sat in the same leadership meetings you're in — which is exactly why our advice is grounded in what actually works.
             </p>
             <p className="text-[#a78bfa]">
               Team profiles coming soon.

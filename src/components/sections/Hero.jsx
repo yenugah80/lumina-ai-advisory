@@ -1,23 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { SCOREAPP_URL } from "@/lib/config";
 import { GradientOrbs } from "@/components/animations/GradientOrbs";
 import { TypeWriter } from "@/components/animations/TypeWriter";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { staggerContainer, staggerItem } from "@/lib/animations";
-import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
-
-const headlines = [
-  "AI Strategy & Implementation for Businesses That Want Real Results",
-  "Discover Where AI Can Save Your Business $100K+ in 90 Days",
-  "Stop Experimenting With AI. Start Using It to Grow Your Business."
-];
+import { ArrowRight, Sparkles, ExternalLink } from "lucide-react";
 
 export function Hero() {
   const router = useRouter();
-  const [activeHeadline] = useState(0);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -91,19 +84,18 @@ export function Hero() {
           <MagneticButton
             variant="primary"
             size="large"
-            onClick={() => router.push("/assessment")}
+            onClick={() => router.push("/contact")}
           >
             Get Your AI Opportunity Audit
             <ArrowRight className="inline-block ml-2 w-5 h-5" />
           </MagneticButton>
 
-          <MagneticButton
-            variant="secondary"
-            size="large"
-            onClick={() => router.push("/assessment")}
-          >
-            Take the 2-Min AI Readiness Quiz
-          </MagneticButton>
+          <a href={SCOREAPP_URL} target="_blank" rel="noopener noreferrer">
+            <MagneticButton variant="secondary" size="large">
+              Take the 2-Min AI Readiness Quiz
+              <ExternalLink className="inline-block ml-2 w-4 h-4" />
+            </MagneticButton>
+          </a>
         </motion.div>
 
         {/* Social proof bar */}

@@ -7,11 +7,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { cn } from "@/lib/utils";
 import { Menu, X, Sparkles } from "lucide-react";
+import { SCOREAPP_URL } from "@/lib/config";
 
 const navLinks = [
   { name: "Services", href: "/services" },
   { name: "About", href: "/about" },
-  { name: "Assessment", href: "/assessment" },
+  { name: "Assessment", href: SCOREAPP_URL, external: true },
   { name: "Contact", href: "/contact" }
 ];
 
@@ -31,7 +32,7 @@ export function Navigation() {
   }, []);
 
   const handleGetStarted = () => {
-    router.push("/assessment");
+    window.open(SCOREAPP_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -69,21 +70,32 @@ export function Navigation() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <Link key={link.name} href={link.href}>
-                  <motion.span
-                    whileHover={{ y: -2 }}
-                    className={cn(
-                      "text-sm font-medium transition-colors duration-200 cursor-pointer",
-                      pathname === link.href
-                        ? "text-white"
-                        : "text-[#a1a1aa] hover:text-white"
-                    )}
-                  >
-                    {link.name}
-                  </motion.span>
-                </Link>
-              ))}
+              {navLinks.map((link) =>
+                link.external ? (
+                  <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer">
+                    <motion.span
+                      whileHover={{ y: -2 }}
+                      className="text-sm font-medium transition-colors duration-200 cursor-pointer text-[#a1a1aa] hover:text-white"
+                    >
+                      {link.name}
+                    </motion.span>
+                  </a>
+                ) : (
+                  <Link key={link.name} href={link.href}>
+                    <motion.span
+                      whileHover={{ y: -2 }}
+                      className={cn(
+                        "text-sm font-medium transition-colors duration-200 cursor-pointer",
+                        pathname === link.href
+                          ? "text-white"
+                          : "text-[#a1a1aa] hover:text-white"
+                      )}
+                    >
+                      {link.name}
+                    </motion.span>
+                  </Link>
+                )
+              )}
             </div>
 
             {/* CTA Button */}
@@ -141,18 +153,30 @@ export function Navigation() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        "text-lg transition-colors block",
-                        pathname === link.href
-                          ? "text-white"
-                          : "text-[#a1a1aa] hover:text-white"
-                      )}
-                    >
-                      {link.name}
-                    </Link>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="text-lg transition-colors block text-[#a1a1aa] hover:text-white"
+                      >
+                        {link.name}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={cn(
+                          "text-lg transition-colors block",
+                          pathname === link.href
+                            ? "text-white"
+                            : "text-[#a1a1aa] hover:text-white"
+                        )}
+                      >
+                        {link.name}
+                      </Link>
+                    )}
                   </motion.div>
                 ))}
                 <motion.div
@@ -166,7 +190,7 @@ export function Navigation() {
                     className="w-full"
                     onClick={() => {
                       setIsMobileMenuOpen(false);
-                      router.push("/assessment");
+                      window.open(SCOREAPP_URL, "_blank", "noopener,noreferrer");
                     }}
                   >
                     Get Your AI Audit
