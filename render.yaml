@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: lumina-web
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AUDIT_BACKEND_URL
+        sync: false
