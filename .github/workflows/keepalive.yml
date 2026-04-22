@@ -1,0 +1,22 @@
+name: Keep Render Services Warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" ${{ vars.RENDER_BACKEND_URL }}/health)
+          echo "Backend: $STATUS"
+          [ "$STATUS" = "200" ] && echo "OK" || echo "WARN: backend returned $STATUS"
+
+      - name: Ping frontend
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" ${{ vars.RENDER_FRONTEND_URL }})
+          echo "Frontend: $STATUS"
+          [ "$STATUS" = "200" ] && echo "OK" || echo "WARN: frontend returned $STATUS"
